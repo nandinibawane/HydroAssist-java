@@ -1,3 +1,4 @@
+
 import { NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { LogOut } from "lucide-react";
@@ -38,7 +39,7 @@ export default function Sidebar({ onNavigate }) {
       </div>
 
       <nav className="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
-        {/* 1. Standard Navigation */}
+        {/* Standard Navigation */}
         {navItems.map((item) => (
           <NavLink
             key={item.to}
@@ -51,17 +52,19 @@ export default function Sidebar({ onNavigate }) {
                   ? "bg-subtle text-teal border-l-4 border-teal pl-3 shadow-sm"
                   : "text-muted hover:bg-subtle/50 hover:text-ink border-l-4 border-transparent"
               }`
-            }>
+            }
+          >
             {t(item.label)}
           </NavLink>
         ))}
 
-        {/* 2. Personal Section (Show ONLY to User role) */}
+        {/* Personal Section */}
         {user?.role === "User" && (
           <div className="pt-4 mt-4 border-t border-border">
             <p className="px-4 text-xs font-semibold text-muted uppercase tracking-wider mb-2">
               Personal
             </p>
+
             <NavLink
               to="/workspace"
               onClick={onNavigate}
@@ -71,18 +74,20 @@ export default function Sidebar({ onNavigate }) {
                     ? "bg-subtle text-teal border-l-4 border-teal pl-3 shadow-sm"
                     : "text-muted hover:bg-subtle/50 hover:text-ink border-l-4 border-transparent"
                 }`
-              }>
+              }
+            >
               My Workspace
             </NavLink>
           </div>
         )}
 
-        {/* 3. Admin Section (Show ONLY to Admin role) */}
+        {/* Admin Section */}
         {user?.role === "Admin" && (
           <div className="pt-4 mt-4 border-t border-border">
             <p className="px-4 text-xs font-semibold text-muted uppercase tracking-wider mb-2">
               Admin
             </p>
+
             <NavLink
               to="/admin"
               onClick={onNavigate}
@@ -92,7 +97,8 @@ export default function Sidebar({ onNavigate }) {
                     ? "bg-subtle text-teal border-l-4 border-teal pl-3 shadow-sm"
                     : "text-muted hover:bg-subtle/50 hover:text-ink border-l-4 border-transparent"
                 }`
-              }>
+              }
+            >
               Data Administration
             </NavLink>
           </div>
@@ -106,18 +112,23 @@ export default function Sidebar({ onNavigate }) {
             <div className="w-9 h-9 rounded-full bg-aqua/20 flex items-center justify-center text-teal text-xs font-bold border border-aqua/30 flex-shrink-0">
               {displayUser.initials}
             </div>
+
             <div className="min-w-0">
               <p className="text-sm font-semibold text-ink truncate">
                 {displayUser.name}
               </p>
-              <p className="text-xs text-muted truncate">{displayUser.role}</p>
+              <p className="text-xs text-muted truncate">
+                {displayUser.role}
+              </p>
             </div>
           </div>
+
           {user && (
             <button
               onClick={handleLogout}
               className="p-2 text-muted hover:text-over hover:bg-over/10 rounded-lg transition-colors"
-              title="Log out">
+              title="Log out"
+            >
               <LogOut className="w-4 h-4" />
             </button>
           )}

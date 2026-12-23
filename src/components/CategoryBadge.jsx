@@ -1,4 +1,11 @@
-import { categoryColor } from "../data/mockData";
+
+const categoryColor = {
+  Safe: "safe",
+  "Semi-Critical": "semcritical",
+  Critical: "critical",
+  "Over-Exploited": "over",
+  Saline: "saline",
+};
 
 const toneClasses = {
   safe: "bg-safe/10 text-safe border-safe/20",
@@ -10,6 +17,7 @@ const toneClasses = {
 
 export default function CategoryBadge({ category }) {
   const tone = categoryColor[category] || "saline";
+
   return (
     <span
       className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-semibold ${toneClasses[tone]}`}

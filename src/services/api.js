@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:8000/api";
+const API_BASE = "http://localhost:8080/api";
 
 async function fetchJson(path) {
   const res = await fetch(`${API_BASE}${path}`);
@@ -172,6 +172,21 @@ export async function getUnitTimeline(unitKey) {
     present: t.present,
   }));
 }
+
+// --- Numerical Trends API calls ---
+
+// Maharashtra overall numerical trends
+export async function getStateTrends() {
+  return fetchJson("/trends/state");
+}
+
+// Numerical trends for a selected district
+export async function getDistrictTrends(unitKey) {
+  return fetchJson(
+    `/trends/district/${encodeURIComponent(unitKey)}`
+  );
+}
+
 
 export async function getYears() {
   return fetchJson(`/years`);

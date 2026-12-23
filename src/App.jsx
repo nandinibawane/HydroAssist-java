@@ -1,3 +1,4 @@
+
 import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 
@@ -13,11 +14,10 @@ import CompareDistricts from "./pages/CompareDistricts";
 import Trends from "./pages/Trends";
 import ScenarioSimulator from "./pages/ScenarioSimulator";
 import DataExplorer from "./pages/DataExplorer";
-import Workspace from "./pages/Workspace"; // <-- Added Import
-import AdminDashboard from "./pages/AdminDashboard"; // <-- Added Import
+import Workspace from "./pages/Workspace";
+import AdminDashboard from "./pages/AdminDashboard";
 
 // Protected Route Wrapper
-// This checks if a user is logged in. If not, it redirects to /login.
 function ProtectedLayout() {
   const { user } = useAuth();
 
@@ -54,7 +54,7 @@ export default function App() {
           <Route path="/admin" element={<AdminDashboard />} />
         </Route>
 
-        {/* Catch-all: redirect unknown paths to dashboard */}
+        {/* Catch-all Route */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AuthProvider>
